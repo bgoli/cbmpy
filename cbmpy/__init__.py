@@ -143,11 +143,10 @@ if not __SILENT_START__:
             CBConfig.__CBCONFIG__['VERSION']
         )
     )
-    print('*       https://systemsbioinformatics.github.io/cbmpy/                *')
-    print('* Copyright (C) Brett G. Olivier, 2014 - 2024                         *')
+    print('*       https://github.com/bgoli/cbmpy                                *')
+    print('* Copyright (C) Brett G. Olivier, 2014 - 2026                         *')
     print('* Systems Biology Lab, A-LIFE, AIMMS, Faculty of Science              *')
     print('* Vrije Universiteit Amsterdam, Amsterdam, The Netherlands            *')
-    #print('* CBMPy is developed as part of the BeBasic MetaToolKit Project       *')
     print('* This version of CBMPy distributed under the GNU GPL v 3.0 licence   *')
     #print('* See LICENCE.txt for details                                         *')
     print('***********************************************************************\n')

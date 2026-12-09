@@ -38,8 +38,8 @@ from __future__ import absolute_import
 import platform
 
 __VERSION_MAJOR__ = 0
-__VERSION_MINOR__ = 8
-__VERSION_MICRO__ = 9
+__VERSION_MINOR__ = 9
+__VERSION_MICRO__ = 0
 
 __CBCONFIG__ = {
     'VERSION_MAJOR': __VERSION_MAJOR__,

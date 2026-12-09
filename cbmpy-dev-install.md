@@ -14,7 +14,7 @@ Then activate your conda evironment with:
 - `pip install python-libsbml xlrd xlwt biopython xlsxwriter`
 
 ## Install Solver
-GLPK will be installed but is limited in functionality, install CPLEX 22.1.2 (recommended) or use the CPLEX 22.1.11 with Python 3.10 workaround (not recommended)
+CPLEX can be installed but is limited in functionality, install CPLEX 22.1.2 or newer (recommended) or use the CPLEX 22.1.11 with Python 3.10 workaround (not recommended)
 
 ### With CPLEX 22.1.2 and Python 3.12
 Download and install: `cplex_studio2212.win_x86_64.exe` 
@@ -27,6 +27,12 @@ If necessary activate your CBMPy environment: `conda activate cbmpy`
 Point docplex to your CPLEX studio 22.1.2 base directory
 - `docplex config --upgrade c:\...\CPLEX_Studio2212\`
 
+Note if you get an error message similar to:
+```bash
+ERROR: unable to determine COS architecture mneumonic by searching for cplex2220.dll in C:\...\CPLEX_Studio2212\cplex\bin. Please check your COS installation
+```
+go to the the `\CPLEX_Studio2212\cplex\bin\x64_win64` and copy the `cplex2212.dll` file to `cplex2220.dll`
+
 ### Using old cplex 22.1.1 and Python 3.10 (not recommmended)
 - `cd CPLEX_Studio2212\cplex\python\3.10\x64_win64`
 - `pip install .`
@@ -35,15 +41,39 @@ Point docplex to your CPLEX studio 22.1.2 base directory
 If necessary activate your CBMPy environment: `conda activate cbmpy` 
 
 ### With git installed
-git clone https://github.com/SystemsBioinformatics/cbmpy.git
+```bash
+git clone https://github.com/bgoli/cbmpy.git
 cd cbmpy
+```
+To switch to the latest and greatest branch 
+```bash
 git checkout dev
 git status
-pip install .
-
-### With source
-Change directory to the CBMPy dev source and install:
+```
+In either case you can now install CBMPy2
 ```bash
-cd cbmpy-dev-src
 pip install .
+```
+
+## Test installation
+
+If necessary activate your new conda environment and open a python console, like ipython:
+```bash
+conda activate cbmpy
+ipython
+```
+
+Import CBMPy, load and test the built-in test model
+```python
+import cbmpy
+cmod = cbmpy.readSBML3FBC('cbmpy_test_ecoli')
+cbmpy.doFBA(cmod)
+```
+```bash
+Solution available (status=optimal) type: 1
+Model is optimal
+
+analyzeModel objective value: 0.9219480949672006
+
+Out[3]: 0.9219480949672006
 ```
