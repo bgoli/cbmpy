@@ -42,39 +42,6 @@ For more information on the development and use of CBMPy (https://systemsbioinfo
 CBMPy has been tested on Windows 7 and 8.1, 10, 11, Mac OSX and Ubuntu Linux 12.04, 14.04, 16.04, 20.04, 22.04
 CBMPy is currently developed on Python 3.10 and Python 3.8 or newer is highly recommended
 
-## Install
-The best way to get the basic CBMPy running is to install from **PyPI** or create an Anaconda environment. CBMPy is developed on GitHub (https://systemsbioinformatics.github.io/cbmpy/)
+## install instruction
+Use the install instructions in the *cbmpy-dev-install.md* file included in this folder.
 
-### Install with pip using requirements.txt
-From a terrminal or command prompt try to install the required packages
-
-`pip install -r requirements.txt`
-
-### Then install CBMPy
-`pip install cbmpy`
-
-### Install by creating an Anaconda environment using environment.yml
-From a terminal or command prompt try:
-
-`conda env create -f=environment.yml`
-
-This creates an environment **cbmpy3** that can be accessed from the command line using `conda activate cbmpy3`
-
-### Check the basic installation
-To check you installation follow the installation try the following in a Python shell:
-
-```
-import cbmpy
-cmod = cbmpy.readSBML3FBC('cbmpy_test_core')
-cbmpy.doFBA(cmod)
-```
-## Updating CBMPy
-Once you have installed CBMPy it can be easily upgraded.
-
-### Pip update
-`pip install --upgrade cbmpy`
-
-### Anaconda update
-`conda update cbmpy`
-
-(c) Brett G. Olivier, Amsterdam, 2014-2024
