@@ -20,11 +20,6 @@ Author: Arne C. Reimers
 Contact email: arne.c.reimers@gmail.com
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-#from __future__ import unicode_literals
-
 from math import ceil
 
 import time

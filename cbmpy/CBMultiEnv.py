@@ -23,12 +23,6 @@ Last edit: $Author: bgoli $ ($Id: CBMultiEnv.py 710 2020-04-27 14:22:34Z bgoli $
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 import time
 import numpy

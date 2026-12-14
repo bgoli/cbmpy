@@ -4,9 +4,6 @@ Created on Nov 11, 2014
 @author: arne
 '''
 
-from __future__ import division, print_function
-from __future__ import absolute_import
-
 from math import isnan
 
 from cbmpy.solver import CBSolver

@@ -23,11 +23,6 @@ Author: Arne C. Reimers
 Contact email: arne.c.reimers@gmail.com
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-#from __future__ import unicode_literals
-
 from math import isnan
 
 import fractions
@@ -139,7 +134,7 @@ def getInterface(cmod, matroid, separation):
     for c in circuitInterface:
         interfaceVector = sparserationals.Matrix()
         test = sparserationals.Matrix()
-        for r, v in c.viewitems():
+        for r, v in c.items():
             rxnIdx = reactions.index(r)
             if r in separation:
                 interfaceVector += matrix[:, rxnIdx] * v

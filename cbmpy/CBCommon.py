@@ -30,12 +30,6 @@ Last edit: $Author: bgoli $ ($Id: CBCommon.py 710 2020-04-27 14:22:34Z bgoli $)
 # pylint: disable=E1101
 
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 import time
 import copy
@@ -64,11 +58,7 @@ MIRIAM_KEYSlc = tuple([a.lower() for a in MIRIAM_KEYS])
 # 'url': 'http://identifiers.org/ec-code/'}
 # })
 
-# work around Python version insanity
-if os.sys.version_info[0] >= 3 and os.sys.version_info[1] >= 7:
-    RE_PATTERN_TYPE = re.Pattern
-else:
-    RE_PATTERN_TYPE = re._pattern_type
+RE_PATTERN_TYPE = re.Pattern
 
 chemElementDefs = None
 HAVE_PYPARSING = False

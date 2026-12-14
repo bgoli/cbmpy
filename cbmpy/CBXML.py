@@ -29,42 +29,14 @@ Last edit: $Author: bgoli $ ($Id: CBXML.py 710 2020-04-27 14:22:34Z bgoli $)
 ## use with caution: gets rid of module xxx has no member errors (run once enabled)
 # pylint: disable=E1101
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# all unicode literals must first be cast to string for libSBML API - brett
-# from __future__ import unicode_literals
-
 import os, time, numpy, re
 import ast, shutil
-
-try:
-    from cgi import escape as ESCAPE
-except:
-    from html import escape as ESCAPE
-
-try:
-    from cgi import escape as ESCAPE
-except:
-    from html import escape as ESCAPE
-
-# this is a hack that needs to be streamlined a bit
-try:
-    import cStringIO as csio
-except ImportError:
-    import io as csio
+import io as csio
+from html import escape as ESCAPE
+from html.parser import HTMLParser
 from getpass import getuser
 import xml.etree.ElementTree as ELTree
 from xml.dom.minidom import getDOMImplementation
-
-try:
-    from HTMLParser import HTMLParser
-except ImportError:
-    # from html.parser import HTMLParser
-    from html import parser
-
-    HTMLParser = parser.HTMLParser
 
 from . import CBModel
 from .CBCommon import (
@@ -1198,9 +1170,8 @@ def sbml_setNotes3(obj, s):
 
     # this makes sure that whatever is there is encoded into ASCII
     # this is a workaround to #15 until I work out wtf is going on
-    if os.sys.version_info[0] == 3:  # and libsbml.LIBSBML_VERSION == 51700:
-        s = s.encode(encoding='ascii', errors='replace')
-        s = s.decode('utf-8', errors='ignore')
+    s = s.encode(encoding='ascii', errors='replace')
+    s = s.decode('utf-8', errors='ignore')
 
     res = obj.setNotes(s)
     if res != 0:
@@ -3674,31 +3645,6 @@ def setCBSBOterm(sbo, obj):
             )
 
 
-# class decorator, from six, that will be used to solve Python2/3 metaclass issues
-# usage is NewClass(with_metaclass(MetaClass, BaseClasses)):
-
-
-def with_metaclass(meta, *bases):
-    """
-    Create a base class with a metaclass.
-    Usage is: NewClass(with_metaclass(MetaClass, BaseClass*)
-    """
-
-    # This requires a bit of explanation: the basic idea is to make a dummy
-    # metaclass for one level of class instantiation that replaces itself with
-    # the actual metaclass.
-
-    class metaclass(type):
-        def __new__(cls, name, this_bases, d):
-            return meta(name, bases, d)
-
-        @classmethod
-        def __prepare__(cls, name, this_bases):
-            return meta.__prepare__(name, bases)
-
-    return type.__new__(metaclass, 'temporary_class', (), {})
-
-
 def sbml_readSBML3FBC(fname, work_dir=None, return_sbml_model=False, xoptions={}):
     """
     Read in an SBML Level 3 file with FBC annotation where and return either a CBM model object
@@ -3766,19 +3712,13 @@ def sbml_readSBML3FBC(fname, work_dir=None, return_sbml_model=False, xoptions={}
         elif xoptions['nmatrix_type'] == 'sympy':
             NMATRIX_TYPE = 'sympy'
     if 'model_extension_class' in xoptions:
-        if os.sys.version_info > (3, 0):
-            CUSTOM_MODEL_EXTENSION = True
+        CUSTOM_MODEL_EXTENSION = True
 
-            class CBModelExtended(CBModel.Model, xoptions['model_extension_class']):
-                __CUSTOM_MODEL_EXTENSION__ = xoptions['model_extension_class'].__name__
+        class CBModelExtended(CBModel.Model, xoptions['model_extension_class']):
+            __CUSTOM_MODEL_EXTENSION__ = xoptions['model_extension_class'].__name__
 
-                def __init__(self, pid):
-                    super().__init__(pid)
-
-        else:
-            print(
-                '\nWARNING: Custom CBModel extension is supported in Python 3 only.\n'
-            )
+            def __init__(self, pid):
+                super().__init__(pid)
 
     if 'model_metaclass' in xoptions:
         raise NotImplementedError("Custom metaclass loading is still being considered.")

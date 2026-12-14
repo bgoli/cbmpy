@@ -20,11 +20,6 @@ Author: Arne C. Reimers
 Contact email: arne.c.reimers@gmail.com
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-#from __future__ import unicode_literals
-
 import numpy
 
 from .matroid import fromMatrix
@@ -462,7 +457,7 @@ class Decomposition:
                 # split off two arbitrary nodes
                 adj = v.getAdjacent()
                 aiter = adj.__iter__()
-                v.splitOff([aiter.next(), aiter.next()])
+                v.splitOff([next(aiter), next(aiter)])
 
     def isParallelSeries(self):
         """ checks if all nodes have only parallel or only coparallel elems.
@@ -674,7 +669,7 @@ class Decomposition:
                 r = cmod.getReaction(w)
                 if (r != None) and (r.hasAnnotation("SUBSYSTEM")):
                     subsystem = r.getAnnotation("SUBSYSTEM")
-                    if not subsystemColors.has_key(subsystem):
+                    if subsystem not in subsystemColors:
                         # create new color
                         c = generate_new_color(subsystemColors.values())
                         subsystemColors[subsystem] = c

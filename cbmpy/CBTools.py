@@ -30,23 +30,14 @@ Last edit: $Author: bgoli $ ($Id: CBTools.py 710 2020-04-27 14:22:34Z bgoli $)
 # pylint: disable=E1101
 
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 import time
 import re
 import pprint
 import gzip
 import zipfile
+import pickle
 
-try:
-    import pickle
-except ImportError:
-    import cPickle as pickle
 cDir = os.path.dirname(os.path.abspath(os.sys.argv[0]))
 import numpy
 
