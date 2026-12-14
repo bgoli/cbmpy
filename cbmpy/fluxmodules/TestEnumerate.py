@@ -12,7 +12,7 @@ from cbmpy import CBRead
 from cbmpy import CBTools
 from cbmpy import CBModel
 
-from cbmpy.solver import CBSolver
+from cbmpy import CBSolver
 
 from .enumerate import EFMEnumerator
 from .sparserationals import Matrix
