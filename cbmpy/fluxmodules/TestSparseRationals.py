@@ -22,7 +22,7 @@ Contact email: arne.c.reimers@gmail.com
 
 import unittest
 
-from sparserationals import Matrix
+from .sparserationals import Matrix
 
 from fractions import Fraction
 
@@ -40,14 +40,14 @@ class Test(unittest.TestCase):
         pass
 
     def testPrintNumpy(self):
-        self.assertEquals(self.mat.cols(), 9)
-        self.assertEquals(self.mat.rows(), 6)
+        self.assertEqual(self.mat.cols(), 9)
+        self.assertEqual(self.mat.rows(), 6)
         print(self.mat.toNumpy())
 
     def testValueAccess(self):
         self.assertEqual(self.mat[0, 0], -2)
         self.assertEqual(self.mat[5, 3], 0)
-        self.assertEquals(self.mat[3, 6], -1)
+        self.assertEqual(self.mat[3, 6], -1)
 
     def testSubMatrix(self):
         submat = self.mat[:, [2, 4]]

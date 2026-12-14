@@ -23,24 +23,13 @@ Last edit: $Author: bgoli $ ($Id: CBNetDB.py 710 2020-04-27 14:22:34Z bgoli $)
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 import time
 import re
 import webbrowser
 import csv
-
-try:
-    from urllib2 import quote as urlquote
-    from urllib2 import unquote as urlunquote
-except ImportError:
-    from urllib.parse import quote as urlquote
-    from urllib.parse import unquote as urlunquote
+import http.client
+from urllib.parse import quote as urlquote, unquote as urlunquote
 
 HAVE_SQLITE2 = False
 HAVE_SQLITE3 = False
@@ -562,7 +551,7 @@ class RESTClient(NetDBbase):
     )
 
     def __init__(self):
-        self.urllib2 = urllib2
+        pass
 
     def Log(self, txt):
         """
@@ -587,7 +576,7 @@ class RESTClient(NetDBbase):
         """
         try:
             self.site_root = root
-            self.conn = self.urllib2.httplib.HTTPConnection(self.site_root)
+            self.conn = http.client.HTTPConnection(self.site_root)
             self.CONNECTED = True
             self.Log(self.site_root)
         except Exception as ex:

@@ -55,7 +55,7 @@ class TestEnumerateToy(unittest.TestCase):
         enum = EFMEnumerator(self.cmod, self.decomp.root, None)
         F = enum.enumerateMinimal()
         print(F)
-        self.assertEquals(F, set(
+        self.assertEqual(F, set(
             [frozenset(['R01', 'R17', 'R05', 'R10', 'R11', 'R09', 'R18', 'R03_fwd', 'R13_fwd', 'R12', 'R16', 'R14_fwd', 'R04_fwd']),
              frozenset(['R01', 'R17', 'R05', 'R10', 'R11', 'R09', 'R18', 'R02_fwd', 'R12', 'R16', 'R14_fwd', 'R13_fwd']),
              frozenset(['R01', 'R17', 'R05', 'R07', 'R11', 'R08', 'R06', 'R18', 'R03_fwd', 'R13_fwd', 'R12', 'R16', 'R14_fwd', 'R04_fwd']),

@@ -23,12 +23,6 @@ Last edit: $Author: bgoli $ ($Id: CBRead.py 669 2019-02-18 22:58:19Z bgoli $)
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 # __doc__ = """
 # CBMPy: CBRead module
 # """
@@ -36,11 +30,7 @@ from __future__ import absolute_import
 
 import os, time, numpy
 
-# this is a hack that needs to be streamlined a bit
-try:
-    import cStringIO as csio
-except ImportError:
-    import io as csio
+import io as csio
 from . import CBXML, CBModel
 
 from .CBConfig import __CBCONFIG__ as __CBCONFIG__
@@ -654,19 +644,19 @@ def readSK_vertex(
     CCNTR = 0
     for l in SK_vert_file:
         if '* Vertices (' in l:
-            VCNTR = long(l.replace('* Vertices (', '').replace('vectors):', '').strip())
+            VCNTR = int(l.replace('* Vertices (', '').replace('vectors):', '').strip())
             break
     SK_vert_file.seek(0)
     for l in SK_vert_file:
         if '* Lineality basis (' in l:
-            LCNTR = long(
+            LCNTR = int(
                 l.replace('* Lineality basis (', '').replace('vectors):', '').strip()
             )
             break
     SK_vert_file.seek(0)
     for l in SK_vert_file:
         if '* Rays (' in l:
-            RCNTR = long(l.replace('* Rays (', '').replace('vectors):', '').strip())
+            RCNTR = int(l.replace('* Rays (', '').replace('vectors):', '').strip())
             break
     SK_vert_file.seek(0)
     for l in SK_vert_file:
@@ -743,7 +733,7 @@ def readSK_vertex(
             L = l.split()
             if GOlin:
                 LinTmp[lin_count] = 0.0
-                for c in xrange(CCNTR):
+                for c in range(CCNTR):
                     rnum = None
                     val = L[c].strip()
                     if val == '0':
@@ -762,7 +752,7 @@ def readSK_vertex(
                 lin_count += 1
             elif GOray:
                 RayTmp[ray_count] = 0.0
-                for c in xrange(CCNTR):
+                for c in range(CCNTR):
                     rnum = None
                     val = L[c].strip()
                     if val == '0':
@@ -781,7 +771,7 @@ def readSK_vertex(
                 ray_count += 1
             elif GOvert:
                 VertTmp[vert_count] = 0.0
-                for c in xrange(CCNTR):
+                for c in range(CCNTR):
                     ##  print 'lin_count',lin_count,c
                     ##  print 'ray_count',ray_count,c
                     ##  print 'vert_count',vert_count,c

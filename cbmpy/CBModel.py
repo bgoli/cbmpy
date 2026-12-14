@@ -29,29 +29,12 @@ Last edit: $Author: bgoli $ ($Id: CBModel.py 706 2020-03-23 21:31:49Z bgoli $)
 ## use with caution: gets rid of module xxx has no member errors (run once enabled)
 # pylint: disable=E1101
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
-import numpy, re, time, weakref, copy, json, ast, os
+import numpy, re, time, weakref, copy, json, ast, os, pickle
 from packaging import version as pkgver
-
-try:
-    from urllib2 import quote as urlquote
-    from urllib2 import unquote as urlunquote
-except ImportError:
-    from urllib.parse import quote as urlquote
-    from urllib.parse import unquote as urlunquote
+from urllib.parse import quote as urlquote, unquote as urlunquote
 
 global GENE_CNTR
 GENE_CNTR = 0
-
-try:
-    import cPickle as pickle
-except ImportError:
-    import pickle
 
 
 HAVE_SYMPY = False

@@ -29,12 +29,6 @@ Last edit: $Author: bgoli $ ($Id: CBTools.py 544 2024-01-12 16:31:50Z bgoli $)
 # use with caution: gets rid of module xxx has no member errors (run once enabled)
 # pylint: disable=E1101
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 from .CBConfig import __CBCONFIG__ as __CBCONFIG__
 
 __DEBUG__ = __CBCONFIG__['DEBUG']

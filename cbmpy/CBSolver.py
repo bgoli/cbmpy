@@ -23,12 +23,6 @@ Last edit: $Author: bgoli $ ($Id: CBSolver.py 710 2020-04-27 14:22:34Z bgoli $)
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 from .CBConfig import __CBCONFIG__ as __CBCONFIG__
 
 # Force the use of the CPLX solver by defining this envar
@@ -84,7 +78,7 @@ if __CBCONFIG__['SOLVER_ACTIVE'] == 'GLPK+CPLEX':
     if __CBCONFIG__['SOLVER_PREF'] == None:
         __CBCONFIG__['SOLVER_ACTIVE'] = None
         while __CBCONFIG__['SOLVER_ACTIVE'] not in ['CPLEX', 'GLPK']:
-            __CBCONFIG__['SOLVER_ACTIVE'] = raw_input(
+            __CBCONFIG__['SOLVER_ACTIVE'] = input(
                 '\nSolver preference not set. Please select a solver [CPLEX or GLPK]: '
             )
 

@@ -130,7 +130,7 @@ class Matrix:
             rows = [rows]
 
         if isinstance(rows, slice):
-            rlen = len(xrange(*rows.indices(self.rows())))
+            rlen = len(range(*rows.indices(self.rows())))
         else:
             rlen = len(rows)
 
@@ -159,7 +159,7 @@ class Matrix:
     def __resetSlice(self, source, rslice):
         assert self.checkRows()
         for c in source:
-            for r in c.keys():
+            for r in list(c.keys()):
                 if (r >= rslice.start and
                         r < rslice.stop and
                         r - rslice.start % rslice.step == 0):
@@ -169,7 +169,7 @@ class Matrix:
     def __resetTest(self, source, rTest):
         assert self.checkRows()
         for c in source:
-            for r in c.keys():
+            for r in list(c.keys()):
                 if r in rTest:
                     del c[r]
         assert self.checkRows()
@@ -205,7 +205,7 @@ class Matrix:
                 nv = mycol.get(r, 0) + v
                 if nv != 0:
                     mycol[r] = nv
-                elif mycol.has_key(r):
+                elif r in mycol:
                     del mycol[r]
 
         self.__nrows = max(self.__nrows, other.__nrows)
@@ -226,7 +226,7 @@ class Matrix:
                 nv = mycol.get(r, 0) - v
                 if nv != 0:
                     mycol[r] = nv
-                elif mycol.has_key(r):
+                elif r in mycol:
                     del mycol[r]
 
         self.__nrows = max(self.__nrows, other.__nrows)
@@ -324,7 +324,7 @@ class Matrix:
 #        out.__imul__(v)
         return out
 
-    def __div__(self, scalar):
+    def __truediv__(self, scalar):
         """ / operation (for division by scalars)"""
         assert self.checkRows()
         out = Matrix()
@@ -379,7 +379,7 @@ class Matrix:
                 maxrow = max(self.rows(), rstart + v.rows() * rows.step)
             else:
                 maxrow = self.rows()
-            rows = xrange(*rows.indices(maxrow))
+            rows = range(*rows.indices(maxrow))
         if isinstance(cols, slice):
             if cols.start == None:
                 cstart = 0
@@ -391,7 +391,7 @@ class Matrix:
                 maxcol = max(self.cols(), cstart + v.cols() * cols.step)
             else:
                 maxcol = self.cols()
-            cols = xrange(*cols.indices(maxcol))
+            cols = range(*cols.indices(maxcol))
 
         if len(rows) == 1 and len(cols) == 1:
             row = rows[0]
@@ -399,7 +399,7 @@ class Matrix:
             # just set single value
             if v == 0:
                 if self.cols() > col:
-                    if self.__cols[col].has_key(row):
+                    if row in self.__cols[col]:
                         del self.__cols[col][row]
             else:
                 while self.cols() <= col:
@@ -409,7 +409,7 @@ class Matrix:
                     assert v.cols() <= 1
                     assert v.rows() <= 1
                     if v.cols() == 0 or v.rows() == 0:
-                        if self.__cols[col].has_key(row):
+                        if row in self.__cols[col]:
                             del self.__cols[col][row]
                     else:
                         self.__cols[col][row] = v[0, 0]
@@ -554,4 +554,4 @@ def revslice(x, sl):
     y = x - sl[0]
     if y % sl[2] != 0:
         return None
-    return y / sl[2]
+    return y // sl[2]

@@ -23,23 +23,13 @@ Last edit: $Author: bgoli $ ($Id: CBMultiCore.py 710 2020-04-27 14:22:34Z bgoli 
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 import time
 import subprocess
 import itertools
 import shutil
 import numpy
-
-try:
-    import pickle
-except ImportError:
-    import cPickle as pickle
+import pickle
 
 from . import CBSolver
 from . import _multicorefva
@@ -58,20 +48,9 @@ del _multicorefva
 
 from .CBConfig import __CBCONFIG__ as __CBCONFIG__
 
-# this is to deal with itertools 2/3 differences
-try:
-    itertools.__getattribute__('izip_longest')
-
-    def grouper(n, iterable, padvalue=None):
-        "grouper(3, 'abcdefg', 'x') --> ('a','b','c'), ('d','e','f'), ('g','x','x')"
-        return itertools.izip_longest(*[iter(iterable)] * n, fillvalue=padvalue)
-
-
-except AttributeError:
-
-    def grouper(n, iterable, padvalue=None):
-        "grouper(3, 'abcdefg', 'x') --> ('a','b','c'), ('d','e','f'), ('g','x','x')"
-        return itertools.zip_longest(*[iter(iterable)] * n, fillvalue=padvalue)
+def grouper(n, iterable, padvalue=None):
+    "grouper(3, 'abcdefg', 'x') --> ('a','b','c'), ('d','e','f'), ('g','x','x')"
+    return itertools.zip_longest(*[iter(iterable)] * n, fillvalue=padvalue)
 
 
 def runMultiCoreFVA(

@@ -23,12 +23,6 @@ Last edit: $Author: bgoli $ ($Id: CBSolver.py 305 2024-04-23 15:18:31Z bgoli $)
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 from .CBConfig import __CBCONFIG__ as __CBCONFIG__
 
 __DEBUG__ = __CBCONFIG__['DEBUG']

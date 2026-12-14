@@ -23,23 +23,12 @@ Last edit: $Author: bgoli $ ($Id: CBWrite.py 710 2020-04-27 14:22:34Z bgoli $)
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 if 'cDir' in vars():
     cDir = vars()['cDir']
 else:
     cDir = None
 import os, time, numpy, zipfile
-
-# this is a hack that needs to be streamlined a bit
-try:
-    import cStringIO as csio
-except ImportError:
-    import io as csio
+import io as csio
 
 from . import CBTools, CBXML
 

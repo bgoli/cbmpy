@@ -23,12 +23,6 @@ Last edit: $Author: bgoli $ ($Id: CBReadtxt.py 710 2020-04-27 14:22:34Z bgoli $)
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 
 from .CBConfig import __CBCONFIG__ as __CBCONFIG__
 
@@ -281,7 +275,7 @@ def parseReactions(sRxns):
         else:
             print('No reversability information in reaction: %s' % RXN)
             print(R)
-            raw_input('\nPress any key to continue ...\n')
+            input('\nPress any key to continue ...\n')
         if LHS[:3] in COMPARTMENTS:
             Rcmp = R[:3]
             cmp, LHS = [i.strip() for i in LHS.split(':')]
@@ -305,7 +299,7 @@ def parseReactions(sRxns):
 
         for l in range(len(LHS)):
             if LHS[l][1] == '_c':
-                raw_input('Ooops1', LHS)
+                input('Ooops1 {}'.format(LHS))
             if len(LHS[l][0]) == 0:
                 LHS[l][0] = 1.0
                 LHS[l][1] = 'M_' + LHS[l][1].replace('.', '_')
@@ -318,7 +312,7 @@ def parseReactions(sRxns):
 
         for r in range(len(RHS)):
             if RHS[r][1] == '_c':
-                raw_input('Ooops2', RHS)
+                input('Ooops2 {}'.format(RHS))
             if len(RHS[r][0]) == 0:
                 RHS[r][0] = 1.0
                 RHS[r][1] = 'M_' + RHS[r][1].replace('.', '_')
