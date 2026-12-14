@@ -31,6 +31,16 @@ from . import matroid
 from .decomposition import Decomposition, Vertex
 from .sparserationals import Matrix
 
+MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models')
+
+
+def needs_model(model_file):
+    """Skip a test class when its model file is missing from cbmpy/models (not in the repo)."""
+    return unittest.skipUnless(
+        os.path.exists(os.path.join(MODEL_DIR, model_file)),
+        'needs model file cbmpy/models/{}'.format(model_file),
+    )
+
 
 class TestDecomposition(unittest.TestCase):
 
@@ -86,6 +96,7 @@ class TestDecomposition(unittest.TestCase):
                 self.assertEqual(len(interface), conn)
 
 
+@needs_model('toy_model_maarleveld2014.l3.xml')
 class TestDecomposition2(unittest.TestCase):
     def setUp(self):
         cDir = os.path.dirname(__file__)
@@ -220,6 +231,7 @@ class TestDecomposition2(unittest.TestCase):
 
 
 # @unittest.skip("takes quite long")
+@needs_model('iTM686_sbml3.xml')
 class TestDecompositionITM686(unittest.TestCase):
     def setUp(self):
         cDir = os.path.dirname(__file__)
@@ -291,6 +303,7 @@ class TestDecompositionITM686(unittest.TestCase):
         print("width direct = %d" % decomp.getWidth())
 
 
+@needs_model('ecoli_core_COBRA.xml')
 class TestDecompositionEcore(unittest.TestCase):
     def setUp(self):
         cDir = os.path.dirname(__file__)

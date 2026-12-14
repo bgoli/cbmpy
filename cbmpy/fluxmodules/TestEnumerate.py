@@ -19,6 +19,18 @@ from .sparserationals import Matrix
 from .decomposition import Decomposition, Vertex
 from . import matroid
 
+MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models')
+
+
+def needs_model(model_file):
+    """Skip a test class when its model file is missing from cbmpy/models (not in the repo)."""
+    return unittest.skipUnless(
+        os.path.exists(os.path.join(MODEL_DIR, model_file)),
+        'needs model file cbmpy/models/{}'.format(model_file),
+    )
+
+
+@needs_model('toy_model_maarleveld2014.l3.xml')
 class TestEnumerateToy(unittest.TestCase):
 
     def setUp(self):
@@ -74,6 +86,7 @@ class TestEnumerateToy(unittest.TestCase):
 
 
 @unittest.skip("takes quite long")
+@needs_model('ecoli_core_COBRA.xml')
 class TestEnumerateECore(unittest.TestCase):
 
     def setUp(self):
@@ -152,6 +165,7 @@ def evaluateReuse(F, node, parent):
 
 
 @unittest.skip("takes quite long")
+@needs_model('bigg_textbook.xml.l3fbc.xml')
 class TestEnumerateEcoliTextbookBigg(unittest.TestCase):
 
     def setUp(self):

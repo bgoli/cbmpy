@@ -131,7 +131,7 @@ def readSBML3FBC(
     fname,
     work_dir=None,
     return_sbml_model=False,
-    xoptions={'validate': False},
+    xoptions=None,
     scan_notes_gpr=True,
 ):
     """
@@ -140,7 +140,7 @@ def readSBML3FBC(
      - *fname* is the filename
      - *work_dir* is the working directory
      - *return_sbml_model* deprecated and ignored please update code
-     - *xoptions* special load options, enable with option=True except for nmatrix_type which has a type.
+     - *xoptions* [default={'validate': False}] special load options, enable with option=True except for nmatrix_type which has a type. The dictionary passed in is not modified.
 
        - *nogenes* do not load/process genes
        - *noannot* do not load/process any annotations
@@ -157,6 +157,8 @@ def readSBML3FBC(
     - *scan_notes_gpr* [default=True] if the model is loaded and no genes are detected scan the <notes> field for GPR associationa
 
     """
+    # copy so that neither a shared default nor the caller's dict is modified
+    xoptions = {'validate': False} if xoptions is None else dict(xoptions)
     if fname in __example_models__:
         from . import CBDefaultModels
 

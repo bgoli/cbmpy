@@ -29,7 +29,18 @@ import cbmpy as cbm
 
 from . import fluxmodules
 
+MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models')
 
+
+def needs_model(model_file):
+    """Skip a test class when its model file is missing from cbmpy/models (not in the repo)."""
+    return unittest.skipUnless(
+        os.path.exists(os.path.join(MODEL_DIR, model_file)),
+        'needs model file cbmpy/models/{}'.format(model_file),
+    )
+
+
+@needs_model('toy_model_maarleveld2014.l3.xml')
 class TestToy(unittest.TestCase):
     """ uses a simple toy model to test correctness """
 
@@ -68,6 +79,7 @@ class TestToy(unittest.TestCase):
         self.assertSetEqual(variable, expectedVariable)
 
 
+@needs_model('Ecoli_iAF1260_ox.glc.cobra.xml')
 class TestEcoli(unittest.TestCase):
     """ uses a genome-scale metabolic networks """
 
@@ -139,6 +151,7 @@ class TestEcoli(unittest.TestCase):
         self.assertSetEqual(variable, expectedVariable)
 
 
+@needs_model('iTM686_sbml3.xml')
 class TestITM686(unittest.TestCase):
     """ uses a simple toy model to test correctness """
 

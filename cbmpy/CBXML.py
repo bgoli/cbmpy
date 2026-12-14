@@ -2497,9 +2497,9 @@ def sbml_setSpeciesL3(
         else: # added 2023 if there are no concentrations defined export the model as inf
             if substance_units:
                 # set the species to be in amounts or concentrations default is amounts for mmol/gdw.h
-                s.setInitialAmount(numpy.Inf)
+                s.setInitialAmount(numpy.inf)
             else:
-                s.setInitialConcentration(numpy.Inf)
+                s.setInitialConcentration(numpy.inf)
         s.setHasOnlySubstanceUnits(substance_units)
 
         if len(species[spe]['annotation']) > 0:

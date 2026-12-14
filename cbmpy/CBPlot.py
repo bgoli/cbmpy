@@ -100,11 +100,11 @@ def plotFluxVariability(
             fv_min = round(fva_data[r, 2], roundec)
             fv_fba = round(fva_data[r, 0], roundec)
             fv_max = round(fva_data[r, 3], roundec)
-        if fv_fba != numpy.NaN:
-            if fv_min != numpy.NaN:
+        if fv_fba != numpy.nan:
+            if fv_min != numpy.nan:
                 if fv_min < fv_fba:
                     HASMIN = True
-            if fv_max != numpy.NaN:
+            if fv_max != numpy.nan:
                 if fv_max > fv_fba:
                     HASMAX = True
         b_height = 0.0

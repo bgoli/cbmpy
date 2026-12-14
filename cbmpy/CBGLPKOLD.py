@@ -411,7 +411,7 @@ def glpk_setFBAsolutionToModel(fba, lp, with_reduced_costs='unscaled'):
         (
             fba.objectives[fba.activeObjIdx].solution,
             fba.objectives[fba.activeObjIdx].value,
-        ) = (sol, numpy.NaN)
+        ) = (sol, numpy.nan)
     for r in fba.reactions:
         rid = r.getId()
         if rid in sol:
@@ -615,12 +615,12 @@ def glpk_FluxVariabilityAnalysis(
             if MIN_STAT == 1:  # solved
                 min_oval = cpx.obj.value
             elif MIN_STAT == 2:  # unbound
-                min_oval = -numpy.Inf
+                min_oval = -numpy.inf
             elif MIN_STAT == 3:
                 # min_oval = pre_sol[R]
-                min_oval = numpy.NaN
+                min_oval = numpy.nan
             else:  # other failure
-                min_oval = numpy.NaN
+                min_oval = numpy.nan
             if debug:
                 cpx.write(cpxlp=os.path.join(debug_dir, '%smin.lp' % R))
             if MIN_STAT >= 3:
@@ -656,12 +656,12 @@ def glpk_FluxVariabilityAnalysis(
             if MAX_STAT == 1:  # solved
                 max_oval = cpx.obj.value
             elif MAX_STAT == 2:  # unbound
-                max_oval = numpy.Inf
+                max_oval = numpy.inf
             elif MAX_STAT == 3:  # infeasable
                 # max_oval = pre_sol[R]
-                max_oval = numpy.NaN
+                max_oval = numpy.nan
             else:  # other fail
-                max_oval = numpy.NaN
+                max_oval = numpy.nan
 
             if MAX_STAT >= 3:
                 if gomax_cntr == 0:

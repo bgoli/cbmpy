@@ -1702,11 +1702,11 @@ def writeMinDistanceLP(
     if __DEBUG__:
         print(fC)
         print((fC == fC[0]))
-        print(numpy.alltrue((fC == fC[0])))
+        print(numpy.all((fC == fC[0])))
     if moma:
         assert len(fbas) == 2, '\nMOMA only defined for two inputs'
     else:
-        assert numpy.alltrue(
+        assert numpy.all(
             (fC == fC[0])
         ), '\nModels must have the same number of fluxes\n!'
 
@@ -1903,11 +1903,11 @@ def writeMinDistanceLP_absL1(
     if __DEBUG__:
         print(fC)
         print((fC == fC[0]))
-        print(numpy.alltrue((fC == fC[0])))
+        print(numpy.all((fC == fC[0])))
     if moma:
         assert len(fbas) == 2, '\nMOMA only defined for two inputs'
     else:
-        assert numpy.alltrue(
+        assert numpy.all(
             (fC == fC[0])
         ), '\nModels must have the same number of fluxes\n!'
 
@@ -2188,8 +2188,8 @@ def writeMinDistanceLPwithCost(fname, fbas, work_dir=None, ignoreDistance=[], co
     if __DEBUG__:
         print fC
         print (fC == fC[0])
-        print numpy.alltrue((fC == fC[0]))
-    assert numpy.alltrue((fC == fC[0])), '\nModels must have the same number of fluxes\n!'
+        print numpy.all((fC == fC[0]))
+    assert numpy.all((fC == fC[0])), '\nModels must have the same number of fluxes\n!'
 
     conL = []
     # model flux_bounds
