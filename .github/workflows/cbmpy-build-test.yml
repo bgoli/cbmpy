@@ -6,44 +6,46 @@ name: Build and test
 on:
   workflow_dispatch:
   pull_request:
-    branches: [ main ]
+    branches: [ main, develop ]
 
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
-        version: ['3.8', '3.10', '3.11']
+        version: ['3.10', '3.11', '3.12']
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: Set up Python ${{ matrix.version }}
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v5
       with:
         python-version: ${{ matrix.version }}
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install nose-py3
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        pip install -r requirements.txt pytest
+        # community edition CPLEX: limited to 1000 variables/constraints, which fits
+        # the core model; the E. coli solver tests are marked slow and not run here
+        pip install cplex
 #    - name: Lint with flake8
 #      run: |
 #        # stop the build if there are Python syntax errors or undefined names
 #        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
 #        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
 #        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
-    - name: Test with nose
+    - name: Test with pytest
+      # glpk tests are deselected until the swiglpk 5.0 abort is fixed
       run: |
-        git clone https://github.com/bgoli/cbmpy-test-suite.git test
-        nosetests test/nosetests/test_Fbase.py 
-# test/nosetests/test_loadSBML.py
+        python -m pytest -m "not glpk and not slow"
 
   build_sdist:
     name: Build source distribution
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v5
         name: Install Python
         with:
           python-version: '3.10'
@@ -53,7 +55,7 @@ jobs:
            python setup.py sdist
 #          pip install numpy
           
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v4
         with:
           name: wheels_and_tarball
           path: dist/*.tar.gz

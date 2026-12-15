@@ -23,9 +23,21 @@ python -c "import cbmpy; m = cbmpy.readSBML3FBC('cbmpy_test_ecoli'); print(cbmpy
 CBMPY_USE_GLPK=1 python ...     # or CBMPY_USE_CPLX=1
 ```
 
-Tests:
-- The main test suite is NOT in this repo. CI (`.github/workflows/cbmpy-build-test.yml`) clones https://github.com/bgoli/cbmpy-test-suite into `test/` and runs `nosetests test/nosetests/test_Fbase.py` (nose-py3).
-- In-repo unittest tests exist only for `cbmpy/fluxmodules/Test*.py` (they use relative imports, so run as modules, e.g. `python -m unittest cbmpy.fluxmodules.TestFluxModules`).
+Tests (pytest, configured in `pytest.ini`):
+
+```bash
+pytest                                   # everything except GLPK (~25 s with CPLEX)
+pytest -m "not slow"                     # skip the E. coli model / heavy tests
+pytest -m "not slow and not cplex"       # no CPLEX installed
+pytest tests/test_fba.py::test_fba_core_matches_reference   # one test
+pytest -m glpk                           # GLPK backend: currently aborts the process with swiglpk 5.0
+```
+
+- `pytest.ini` sets `pythonpath = .`, so tests import cbmpy from this checkout, not an installed copy. It collects `tests/` and the unittest classes in `cbmpy/fluxmodules/Test*.py` (most of those skip: their model files are not in the repo).
+- `tests/conftest.py` provides the built-in models as fixtures (`core_model`, `ecoli_model`, `builtin_model`; each test gets a clone), a `backend` fixture parametrized over CPLEX/GLPK (skips when a solver is not installed), a `cplex` fixture, and `reference`.
+- Expected values live in `tests/data/reference.json`, generated with CPLEX by `python tests/make_reference.py` (add `--glpk` for GLPK values). Regenerate only when a change in results is intended, and review the diff. Compare floats with `pytest.approx(..., abs=1e-6)`.
+- Known library bugs have `xfail(strict=True)` tests that name their Wing task; when a fix lands, the test XPASSes and fails, so remove the marker.
+- CI (`.github/workflows/cbmpy-build-test.yml`) runs `pytest -m "not glpk and not slow"` on Python 3.10–3.12 with community-edition CPLEX (1000 variable limit, so no E. coli solver tests).
 - `develop-fbcv3/QP/*.py` are ad-hoc scripts (not unit tests) for FBC v3 work; they read/write XML files relative to their own directory.
 - No linter is configured (flake8 is commented out in CI).
 
