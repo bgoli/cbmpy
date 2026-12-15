@@ -23,15 +23,12 @@ __version__ = __CBCONFIG__['VERSION']
 
 import time
 import os
+import numpy
 import scipy
 import scipy.linalg
 
-if int(scipy.__version__.split('.')[1]) < 12:
-    myfblas = scipy.linalg.fblas
-    myflapack = scipy.linalg.flapack
-else:
-    myfblas = scipy.linalg.blas
-    myflapack = scipy.linalg.lapack
+myfblas = scipy.linalg.blas
+myflapack = scipy.linalg.lapack
 
 import copy
 
@@ -217,10 +214,10 @@ class MathArrayFunc(object):
         cast_arrays = ()
         for a in arrays:
             if a.typecode() == type:
-                cast_arrays = cast_arrays + (copy.copy(scipy.transpose(a)),)
+                cast_arrays = cast_arrays + (copy.copy(numpy.transpose(a)),)
             else:
                 cast_arrays = cast_arrays + (
-                    copy.copy(scipy.transpose(a).astype(type)),
+                    copy.copy(numpy.transpose(a).astype(type)),
                 )
         if len(cast_arrays) == 1:
             return cast_arrays[0]
@@ -435,15 +432,10 @@ class Stoich(MathArrayFunc):
 
         self.nmatrix = input
         row, col = self.nmatrix.shape
-        self.nmatrix_col = tuple(scipy.array(range(col)))
-        self.nmatrix_row = tuple(scipy.array(range(row)))
+        self.nmatrix_col = tuple(numpy.array(range(col)))
+        self.nmatrix_row = tuple(numpy.array(range(row)))
 
-        # Create a machine specific instance
-        from scipy import MachAr
-
-        mach_spec = MachAr()
-
-        self.stoichiometric_analysis_fp_zero = mach_spec.eps * 2.0e4
+        self.stoichiometric_analysis_fp_zero = numpy.finfo(float).eps * 2.0e4
         self.stoichiometric_analysis_lu_precision = self.stoichiometric_analysis_fp_zero
         self.stoichiometric_analysis_gj_precision = (
             self.stoichiometric_analysis_lu_precision * 10.0
@@ -526,7 +518,7 @@ class Stoich(MathArrayFunc):
         """
         print('Calculating L matrix .',)
 
-        a = scipy.transpose(self.nmatrix)
+        a = numpy.transpose(self.nmatrix)
         self.info_moiety_conserve = False  # added 20020416 for conservation detection
 
         if self.__stoichdiagmode__:
@@ -588,7 +580,7 @@ class Stoich(MathArrayFunc):
 
         self.nrmatrix = nrmatrix
         self.nrmatrix_row = tuple(Nred_vector)
-        self.nrmatrix_col = tuple(scipy.copy(self.nmatrix_col))
+        self.nrmatrix_col = tuple(numpy.copy(self.nmatrix_col))
         print(' done.')
 
     def PivotSort(self, a, row_vector, column_vector):
@@ -741,17 +733,17 @@ class Stoich(MathArrayFunc):
         t = self.commonType(a_in)
         if a_in.dtype.char == 'D':
             # print('Complex matrix ' + a_in.typecode())
-            ##  a = copy.copy(scipy.transpose(a_in))
+            ##  a = copy.copy(numpy.transpose(a_in))
             # brett 201106 flapack optimize
             a = a_in.copy()
         elif a_in.dtype.char == 'd':
             # print('Float matrix ' + a_in.typecode())
-            ##  a = copy.copy(scipy.transpose(a_in))
+            ##  a = copy.copy(numpy.transpose(a_in))
             # brett 201106 flapack optimize
             a = a_in.copy()
         else:
             # print('Other matrix casting to double, was: ' + a_in.typecode())
-            ##  a = copy.copy(scipy.transpose(a_in).astype('d'))
+            ##  a = copy.copy(numpy.transpose(a_in).astype('d'))
             # brett 201106 flapack optimize
             a = a_in.copy().astype('d')
         Using_FLAPACK = 1
@@ -782,7 +774,7 @@ class Stoich(MathArrayFunc):
         ##  print("CLAPACK error", e)
 
         if Using_FLAPACK == 1:
-            # results = getrf(scipy.transpose(a)) # brett 20041226
+            # results = getrf(numpy.transpose(a)) # brett 20041226
             results = getrf(a)  # brett 201106
         # else:
         # This is a $%^&*( ... suddenly with latest cvs f2py getrf only accepts arrays
@@ -790,14 +782,14 @@ class Stoich(MathArrayFunc):
         # as idiotic as it seems, we pad the vector with a zero row (no difference numerically)
         # run it through getrf and then strip it afterwards !@#$%^&*() - brett 20050707
         # if a.shape[0] == 1:
-        ##  tarr = scipy.zeros((a.shape[0]+1,a.shape[1]),'d')
+        ##  tarr = numpy.zeros((a.shape[0]+1,a.shape[1]),'d')
         ##  tarr[0] = a[0]
 
         # results = getrf(tarr) #scipy cblas (ATLAS) 20030506 -- this is normal
 
         ##  results = list(results)
-        ##  results[0] = scipy.array([results[0][0]])
-        ##  results[1] = scipy.array([results[1][0]],'i')
+        ##  results[0] = numpy.array([results[0][0]])
+        ##  results[1] = numpy.array([results[1][0]],'i')
         ##  results[2] = results[2]
         ##  results = tuple(results)
         # else:
@@ -814,7 +806,7 @@ class Stoich(MathArrayFunc):
         if Using_FLAPACK == 1:
             result = results[0]  # brett 20041226
         # else:
-        # result = scipy.transpose(results[0]) # -- this is normal
+        # result = numpy.transpose(results[0]) # -- this is normal
 
         badlist = []
         for x in range(result.shape[0]):
@@ -854,13 +846,13 @@ class Stoich(MathArrayFunc):
     ##  t = self.commonType(a_in)
     # if a_in.dtype.char == 'D':
     # print 'Complex matrix ' + a_in.typecode()
-    ##  a = copy.copy(scipy.transpose(a_in))
+    ##  a = copy.copy(numpy.transpose(a_in))
     # elif a_in.dtype.char == 'd':
     # print 'Float matrix ' + a_in.typecode()
-    ##  a = copy.copy(scipy.transpose(a_in))
+    ##  a = copy.copy(numpy.transpose(a_in))
     # else:
     # print 'Other matrix casting to double, was: ' + a_in.typecode()
-    ##  a = copy.copy(scipy.transpose(a_in).astype('d'))
+    ##  a = copy.copy(numpy.transpose(a_in).astype('d'))
     ##  Using_FLAPACK = 0
     # brett 20041226 - protecting ourselves against flapack
     # try:
@@ -888,21 +880,21 @@ class Stoich(MathArrayFunc):
     # print "CLAPACK error", e
 
     # if Using_FLAPACK == 1:
-    # results = getrf(scipy.transpose(a)) # brett 20041226
+    # results = getrf(numpy.transpose(a)) # brett 20041226
     # else:
     # This is a $%^&*( ... suddenly with latest cvs f2py getrf only accepts arrays
     # not vectors so this song and dance is necessary to fix this 'behaviour'
     # as idiotic as it seems, we pad the vector with a zero row (no difference numerically)
     # run it through getrf and then strip it afterwards !@#$%^&*() - brett 20050707
     # if a.shape[0] == 1:
-    ##  tarr = scipy.zeros((a.shape[0]+1,a.shape[1]),'d')
+    ##  tarr = numpy.zeros((a.shape[0]+1,a.shape[1]),'d')
     ##  tarr[0] = a[0]
 
     # results = getrf(tarr) #scipy cblas (ATLAS) 20030506 -- this is normal
 
     ##  results = list(results)
-    ##  results[0] = scipy.array([results[0][0]])
-    ##  results[1] = scipy.array([results[1][0]],'i')
+    ##  results[0] = numpy.array([results[0][0]])
+    ##  results[1] = numpy.array([results[1][0]],'i')
     ##  results[2] = results[2]
     ##  results = tuple(results)
     # else:
@@ -919,7 +911,7 @@ class Stoich(MathArrayFunc):
     # if Using_FLAPACK == 1:
     # result = results[0] # brett 20041226
     # else:
-    # result = scipy.transpose(results[0]) # -- this is normal
+    # result = numpy.transpose(results[0]) # -- this is normal
 
     ##  badlist = []
     # for x in range(result.shape[0]):
@@ -976,8 +968,8 @@ class Stoich(MathArrayFunc):
         row, col = a.shape
 
         # this is a test brett 20050802
-        row_vector = scipy.array((range(row)))
-        column_vector = scipy.array((range(col)))
+        row_vector = numpy.array((range(row)))
+        column_vector = numpy.array((range(col)))
         a, row_vector, column_vector = self.PivotSort_initial(
             a, row_vector, column_vector
         )
@@ -990,7 +982,7 @@ class Stoich(MathArrayFunc):
             print(info)
         upper_out = self.SplitLU(a, row, col, t)
 
-        p_out = scipy.identity(row)
+        p_out = numpy.identity(row)
         for x in range(0, min(row, col)):
             if x + 1 != ip[x]:
                 p_out = self.SwapRowd(p_out, x, (ip[x] - 1))
@@ -1071,7 +1063,7 @@ class Stoich(MathArrayFunc):
             if abs(upper_out[x, x]) > self.stoichiometric_analysis_lu_precision:
                 pos_holder = x
 
-        upper_out_r = scipy.zeros((pos_holder + 1, col)).astype(t)
+        upper_out_r = numpy.zeros((pos_holder + 1, col)).astype(t)
         upper_out_r = upper_out[: pos_holder + 1, :]
         row_vector_r = row_vector[: pos_holder + 1]
 
@@ -1097,8 +1089,8 @@ class Stoich(MathArrayFunc):
         row, col = a.shape
 
         # this is a test brett 20050802
-        row_vector = scipy.array((range(row)))
-        column_vector = scipy.array((range(col)))
+        row_vector = numpy.array((range(row)))
+        column_vector = numpy.array((range(col)))
         ##  a,row_vector,column_vector = self.PivotSort(a,row_vector,column_vector)
         a, row_vector, column_vector = self.PivotSort_initial(
             a, row_vector, column_vector
@@ -1116,8 +1108,8 @@ class Stoich(MathArrayFunc):
             if abs(upper_out[x, x]) > self.stoichiometric_analysis_lu_precision:
                 pos_holder = x
 
-        upper_out_r = scipy.zeros((pos_holder + 1, col)).astype(t)
-        p_out = scipy.diag(upper_out.shape[1] * [1.0])
+        upper_out_r = numpy.zeros((pos_holder + 1, col)).astype(t)
+        p_out = numpy.diag(upper_out.shape[1] * [1.0])
         upper_out_r = upper_out[: pos_holder + 1, :]
         row_vector_r = row_vector[: pos_holder + 1]
 
@@ -1240,7 +1232,7 @@ class Stoich(MathArrayFunc):
 
         '''This bit extracts the identity part from R (future note this could be replaced by an I matrix formed by min(row,col))'''
 
-        r_ipart = scipy.zeros((pos_holder + 1, pos_holder + 1)).astype(t)
+        r_ipart = numpy.zeros((pos_holder + 1, pos_holder + 1)).astype(t)
         r_ipart = R_a[: pos_holder + 1, : pos_holder + 1]
 
         row_i, col_i = r_ipart.shape
@@ -1251,14 +1243,14 @@ class Stoich(MathArrayFunc):
         K_switch = 0  # added 20020416 class attribute for conservation detection 0 = none, 1 = exists
 
         if col - col_i > self.stoichiometric_analysis_fp_zero:
-            r_fpart = scipy.zeros((pos_holder + 1, col - (pos_holder + 1))).astype(t)
+            r_fpart = numpy.zeros((pos_holder + 1, col - (pos_holder + 1))).astype(t)
             r_fpart = R_a[: pos_holder + 1, pos_holder + 1 :]
 
             row_vector_dependent = column_vector[: pos_holder + 1]
             row_vector_independent = column_vector[pos_holder + 1 :]
 
-            # row_vector = scipy.concatenate((row_vector_independent,row_vector_dependent),1)
-            row_vector = scipy.hstack((row_vector_independent, row_vector_dependent))
+            # row_vector = numpy.concatenate((row_vector_independent,row_vector_dependent),1)
+            row_vector = numpy.hstack((row_vector_independent, row_vector_dependent))
 
             column_vector = column_vector[pos_holder + 1 :]
             K_switch = 1
@@ -1281,8 +1273,8 @@ class Stoich(MathArrayFunc):
             )
         else:
             row, col = r_fpart.shape
-            id = scipy.identity(col).astype(t)
-            nullspace = scipy.concatenate((id, -r_fpart), 0).astype(t)
+            id = numpy.identity(col).astype(t)
+            nullspace = numpy.concatenate((id, -r_fpart), 0).astype(t)
 
         # brett 05/11/2002 changed r_fpart to -r_fpart
         return (
@@ -1324,7 +1316,7 @@ class Stoich(MathArrayFunc):
 
         '''Here we extract the identity matrix from R (future note this could be replaced by an I matrix formed by min(row,col))'''
 
-        r_ipart = scipy.zeros((pos_holder + 1, pos_holder + 1)).astype(t)
+        r_ipart = numpy.zeros((pos_holder + 1, pos_holder + 1)).astype(t)
         r_ipart = R_a[: pos_holder + 1, : pos_holder + 1]
 
         row_i, col_i = r_ipart.shape
@@ -1336,18 +1328,18 @@ class Stoich(MathArrayFunc):
         '''If there are free variable then they are extracted and packaged, row/col vectors are formed'''
 
         if col - col_i > self.stoichiometric_analysis_fp_zero:
-            r_fpart = scipy.zeros((pos_holder + 1, col - (pos_holder + 1))).astype(t)
+            r_fpart = numpy.zeros((pos_holder + 1, col - (pos_holder + 1))).astype(t)
             r_fpart = R_a[: pos_holder + 1, pos_holder + 1 :]
 
             col_vector_dependent = column_vector[pos_holder + 1 :]
             col_vector_independent = column_vector[: pos_holder + 1]
-            # cons_col_vector = scipy.concatenate((col_vector_independent,col_vector_dependent),1)
-            cons_col_vector = scipy.hstack(
+            # cons_col_vector = numpy.concatenate((col_vector_independent,col_vector_dependent),1)
+            cons_col_vector = numpy.hstack(
                 (col_vector_independent, col_vector_dependent)
             )
             cons_row_vector = col_vector_dependent
-            # lmatrix_row_vector = scipy.concatenate((col_vector_independent,col_vector_dependent),1)
-            lmatrix_row_vector = scipy.hstack(
+            # lmatrix_row_vector = numpy.concatenate((col_vector_independent,col_vector_dependent),1)
+            lmatrix_row_vector = numpy.hstack(
                 (col_vector_independent, col_vector_dependent)
             )
             lmatrix_col_vector = col_vector_independent
@@ -1367,15 +1359,15 @@ class Stoich(MathArrayFunc):
 
         #    if exit1 == 'yes': # 2001/04/26 changed for Python21 and future compatibility
         if exit1 == 1:
-            r_fpart = scipy.transpose(r_fpart)
+            r_fpart = numpy.transpose(r_fpart)
             lmatrix = r_fpart
             # 02/10/2000 removed so that the thing returns the Lo matrix as L
             # r_fpart = 'no conservation Lo = L = I'
             # my factorization routines now swap things around for numeric stability, so that Nr might be a row/column swapped
             # this simply synchronizes Nr with its labels - brett 20050805
-            Nfull = scipy.transpose(Nfull)
+            Nfull = numpy.transpose(Nfull)
             row, col = Nfull.shape
-            Nred = scipy.zeros((row_i, col)).astype(t)
+            Nred = numpy.zeros((row_i, col)).astype(t)
             for x in range(0, row_i):
                 Nred[x, :] = Nfull[Nred_vector[x], :]
             # return the right stuff - brett 20050805
@@ -1395,23 +1387,23 @@ class Stoich(MathArrayFunc):
                 row_vector,
                 L_switch,
             )
-            # return(r_ipart,'no conservation','no conservation','no conservation',lmatrix,lomatrix_row_vector,lomatrix_col_vector,lmatrix,lomatrix_row_vector,lomatrix_col_vector,scipy.transpose(Nfull),Nred_vector,row_vector,L_switch)
+            # return(r_ipart,'no conservation','no conservation','no conservation',lmatrix,lomatrix_row_vector,lomatrix_col_vector,lmatrix,lomatrix_row_vector,lomatrix_col_vector,numpy.transpose(Nfull),Nred_vector,row_vector,L_switch)
         else:
-            r_fpart = scipy.transpose(r_fpart)
+            r_fpart = numpy.transpose(r_fpart)
             row, col = r_fpart.shape
 
-            id = scipy.identity(row).astype(t)
-            # consmatrix = scipy.concatenate((-r_fpart,id),1).astype(t)
-            consmatrix = scipy.hstack((-r_fpart, id)).astype(t)
+            id = numpy.identity(row).astype(t)
+            # consmatrix = numpy.concatenate((-r_fpart,id),1).astype(t)
+            consmatrix = numpy.hstack((-r_fpart, id)).astype(t)
 
-            id = scipy.identity(col).astype(t)
-            lmatrix = scipy.concatenate((id, r_fpart), 0).astype(t)
+            id = numpy.identity(col).astype(t)
+            lmatrix = numpy.concatenate((id, r_fpart), 0).astype(t)
 
             '''This bit creates Nr. The transpose is only necessary if Nfull is already transposed in the input function'''
 
-            Nfull = scipy.transpose(Nfull)
+            Nfull = numpy.transpose(Nfull)
             row, col = Nfull.shape
-            Nred = scipy.zeros((row_i, col)).astype(t)
+            Nred = numpy.zeros((row_i, col)).astype(t)
             for x in range(0, row_i):
                 Nred[x, :] = Nfull[Nred_vector[x], :]
 
@@ -1445,18 +1437,18 @@ class Stoich(MathArrayFunc):
         resultback [default=0]: return the SVD results, U, S, vh
 
         """
-        if matrix == None:
+        if matrix is None:
             matrix = self.nmatrix
 
         nrow, ncol = matrix.shape
         TrMat = 0
         if ncol > nrow:
             # 'INFO: SVD is more accurate for tall matrices using (N)T\n'
-            matrix = scipy.transpose(matrix)
+            matrix = numpy.transpose(matrix)
             TrMat = 1
 
         u, s, vh = scipy.linalg.svd(matrix)
-        maskF = scipy.machar.machar_double.eps * factor
+        maskF = numpy.finfo(float).eps * factor
 
         if TrMat == 0:
             print('SVD zero mask:', maskF)
@@ -1467,8 +1459,8 @@ class Stoich(MathArrayFunc):
 
             rank = len([el for el in (abs(s) > maskF) if el > 0.0])
             ##            null_mask = (abs(s) > maskF)
-            ##            vhnull = scipy.compress(null_mask,vh,axis=0)
-            ##            unull = scipy.compress(null_mask,u,axis=0)
+            ##            vhnull = numpy.compress(null_mask,vh,axis=0)
+            ##            unull = numpy.compress(null_mask,u,axis=0)
             ##            assert vhnull.shape[0] == unull.shape[0], 'This should be true or I\'m very confused'
             ##            rank = vhnull.shape[0]
 
@@ -1508,8 +1500,8 @@ class Stoich(MathArrayFunc):
 
             rank = len([el for el in (abs(s) > maskF) if el > 0.0])
             ##            null_mask = (abs(s) > maskF)
-            ##            vhnull = scipy.compress(null_mask,vh,axis=0)
-            ##            unull = scipy.compress(null_mask,u,axis=0)
+            ##            vhnull = numpy.compress(null_mask,vh,axis=0)
+            ##            unull = numpy.compress(null_mask,u,axis=0)
             ##            assert vhnull.shape[0] == unull.shape[0], 'This should be true or I\'m very confused'
             ##            rank = vhnull.shape[0]
 
