@@ -88,7 +88,6 @@ def plotFluxVariability(
 
     Ymagic = []
     FIG = matplotlib.pyplot.figure(num=5, figsize=(16, 9))
-    pyplot.hold(True)
     for r in range(fva_data.shape[0]):
         HASMIN = False
         HASMAX = False
@@ -137,12 +136,12 @@ def plotFluxVariability(
             # print 'Bar = (%s,%s)' % (bottom, bottom+b_height)
             g_bars.append(
                 matplotlib.pyplot.bar(
-                    left=l_cntr,
+                    x=l_cntr,
                     height=b_height,
                     width=c_width,
                     bottom=bottom,
+                    align='edge',
                     log=PLOTLOG,
-                    hold=True,
                 )
             )
             if fluxval:
@@ -175,12 +174,12 @@ def plotFluxVariability(
             # print 'Bar = (%s,%s)' % (bottom, bottom+b_height)
             g_bars.append(
                 matplotlib.pyplot.bar(
-                    left=l_cntr,
+                    x=l_cntr,
                     height=b_height,
                     width=c_width,
                     bottom=bottom,
+                    align='edge',
                     log=PLOTLOG,
-                    hold=True,
                     color='y',
                     lw=0.5,
                 )
@@ -229,6 +228,5 @@ def plotFluxVariability(
     if work_dir != None:
         fname = os.path.join(work_dir, fname)
     matplotlib.pyplot.savefig(fname + '.%s' % type)
-    pyplot.hold(False)
     if autoclose:
         matplotlib.pyplot.close('all')
