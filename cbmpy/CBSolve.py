@@ -29,21 +29,10 @@ Last edit: $Author: bgoli $ ($Id: CBModel.py 706 2020-03-23 21:31:49Z bgoli $)
 # use with caution: gets rid of module xxx has no member errors (run once enabled)
 # pylint: disable=E1101
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 import time
 import gc
-
-# this is a hack that needs to be streamlined a bit
-try:
-    import cStringIO as csio
-except ImportError:
-    import io as csio
+import io as csio
 
 import numpy
 from . import CBWrite, CBTools
@@ -69,7 +58,7 @@ except ImportError:
 
 HAVE_SCIPY = False
 try:
-    from scipy.sparse import csr
+    from scipy.sparse import csr_matrix
 
     HAVE_SCIPY = True
 except ImportError:

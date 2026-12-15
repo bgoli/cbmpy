@@ -23,12 +23,6 @@ Last edit: $Author: bgoli $ ($Id: CBModelTools.py 710 2020-04-27 14:22:34Z bgoli
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 
 from .CBConfig import __CBCONFIG__ as __CBCONFIG__
 
@@ -199,4 +193,4 @@ def printSolution(fba, wait=False):
         else:
             print(' ')
     if wait:
-        raw_input('Press <enter> to continue ...')
+        input('Press <enter> to continue ...')

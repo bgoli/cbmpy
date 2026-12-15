@@ -29,23 +29,12 @@ Last edit: $Author: bgoli $ ($Id: CBCPLEX.py 710 2020-04-27 14:22:34Z bgoli $)
 # use with caution: gets rid of module xxx has no member errors (run once enabled)
 # pylint: disable=E1101
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 import time
 import gc
+import io as csio
 from collections import OrderedDict
 from packaging import version as pkgver
-
-# this is a hack that needs to be streamlined a bit
-try:
-    import cStringIO as csio
-except ImportError:
-    import io as csio
 
 HAVE_SYMPY = False
 try:
@@ -63,7 +52,7 @@ except ImportError:
 
 HAVE_SCIPY = False
 try:
-    from scipy.sparse import csr
+    from scipy.sparse import csr_matrix
 
     HAVE_SCIPY = True
 except ImportError:
@@ -303,7 +292,7 @@ def cplx_constructLPfromFBA(fba, fname=None):
             CMrhs = fba.CM.RHS
 
     GOSCI = False
-    if HAVE_SCIPY and fba.N.__array_type__ == csr.csr_matrix:
+    if HAVE_SCIPY and fba.N.__array_type__ == csr_matrix:
         GOSCI = True
 
     for n in range(Nmat.shape[0]):
@@ -495,7 +484,7 @@ def cplx_setFBAsolutionToModel(fba, lp, with_reduced_costs='unscaled'):
         (
             fba.objectives[fba.activeObjIdx].solution,
             fba.objectives[fba.activeObjIdx].value,
-        ) = (sol, numpy.NaN)
+        ) = (sol, numpy.nan)
     for r in fba.reactions:
         rid = r.getId()
         if rid in sol:
@@ -2004,12 +1993,12 @@ def cplx_FluxVariabilityAnalysis(
         if MIN_STAT == 1:  # solved
             min_oval = cpx.solution.get_objective_value()
         elif MIN_STAT == 2:  # unbound
-            min_oval = -numpy.Inf
+            min_oval = -numpy.inf
         elif MIN_STAT == 3:
             # min_oval = pre_sol[R] # try this as infeasible means no solution outside optimum
-            min_oval = numpy.NaN
+            min_oval = numpy.nan
         else:  # other failure
-            min_oval = numpy.NaN
+            min_oval = numpy.nan
         if debug:
             cplx_writeLPtoLPTfile(
                 cpx, '%smin' % R, title='min%s=%s' % (R, min_oval), Dir=debug_dir
@@ -2023,12 +2012,12 @@ def cplx_FluxVariabilityAnalysis(
         if MAX_STAT == 1:  # solved
             max_oval = cpx.solution.get_objective_value()
         elif MAX_STAT == 2:  # unbound
-            max_oval = numpy.Inf
+            max_oval = numpy.inf
         elif MAX_STAT == 3:  # infeasible
             # max_oval = pre_sol[R] # try this as infeasible means no solution outside optimum
-            max_oval = numpy.NaN
+            max_oval = numpy.nan
         else:  # other fail
-            max_oval = numpy.NaN
+            max_oval = numpy.nan
 
         if debug:
             cplx_writeLPtoLPTfile(
@@ -2283,7 +2272,7 @@ def cplx_MultiFluxVariabilityAnalysis(
             ##  min_sol, min_oid, min_oval = 0.0
             min_sol = None
             min_oid = None
-            min_oval = numpy.NaN
+            min_oval = numpy.nan
         if debug:
             cplx_writeLPtoLPTfile(
                 lp,
@@ -2311,7 +2300,7 @@ def cplx_MultiFluxVariabilityAnalysis(
             ##  max_sol, max_oid, max_oval = 0.0
             max_sol = None
             max_oid = None
-            max_oval = numpy.NaN
+            max_oval = numpy.nan
         if debug:
             cplx_writeLPtoLPTfile(
                 lp,

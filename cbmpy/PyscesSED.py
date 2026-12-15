@@ -22,15 +22,8 @@ import itertools
 import subprocess
 import zipfile
 
-try:
-    import cStringIO as csio
-except ImportError:
-    import io as csio
-
-try:
-    import cPickle as pickle
-except ImportError:
-    import pickle
+import io as csio
+import pickle
 
 
 class SBWSEDMLWebApps:
@@ -178,7 +171,7 @@ class SED(object):
 
     def addModel(self, id, model):
         try:
-            if not self.models.has_key(id):
+            if id not in self.models:
                 self.models[id] = model.clone()
             else:
                 self.models[id] = model.clone()
@@ -193,7 +186,7 @@ class SED(object):
         storeObj(model, os.path.join(self.sedpath, mid))
         del model
         model = loadObj(os.path.join(self.sedpath, mid) + '.dat')
-        if not self.models.has_key(id):
+        if id not in self.models:
             self.models[id] = model
         else:
             self.models[id] = model
@@ -219,8 +212,8 @@ class SED(object):
         self.sims[id] = {'algorithm': algorithm, 'output': output, 'type': 'state'}
 
     def addTask(self, id, sim_id, model_id):
-        assert self.sims.has_key(sim_id), '\nBad simId'
-        assert self.models.has_key(model_id), '\nBad modelId'
+        assert sim_id in self.sims, '\nBad simId'
+        assert model_id in self.models, '\nBad modelId'
         self.tasks[id] = {'sim': sim_id, 'model': model_id}
 
     def addDataGenerator(self, var, task_id):
@@ -228,11 +221,11 @@ class SED(object):
             var = 'time'
         dgId = 'dg_%s_%s' % (task_id, var)
         # dgId = '%s' % (var)
-        varId = '%s_%s' % (var, self.cntr.next())
+        varId = '%s_%s' % (var, next(self.cntr))
         self.datagens[dgId] = {'varId': varId, 'taskId': task_id, 'var': var}
 
     def addTaskDataGenerators(self, taskId):
-        assert self.tasks.has_key(taskId), '\nBad taskId'
+        assert taskId in self.tasks, '\nBad taskId'
         print(self.tasks)
         for o_ in self.sims[self.tasks[taskId]['sim']]['output']:
             self.addDataGenerator(o_, taskId)
@@ -461,7 +454,7 @@ class SED(object):
 
         """
         scTime = time.strftime('%Y-%m-%dT%H:%M:%S') + '%i:00' % (
-            time.timezone / 60 / 60
+            time.timezone // 60 // 60
         )
         self.writeSedXML(sedx=True)
         sedxname = '%s.sed.omex' % (self.id)
@@ -744,7 +737,7 @@ class SEDCBMPY(SED):
 
         """
         scTime = time.strftime('%Y-%m-%dT%H:%M:%S') + '%i:00' % (
-            time.timezone / 60 / 60
+            time.timezone // 60 // 60
         )
         self.writeSedXML(sedx=True)
         sedxname = '%s.sed.omex' % (self.id)

@@ -23,23 +23,12 @@ Last edit: $Author: bgoli $ ($Id: CBWrite.py 710 2020-04-27 14:22:34Z bgoli $)
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 if 'cDir' in vars():
     cDir = vars()['cDir']
 else:
     cDir = None
 import os, time, numpy, zipfile
-
-# this is a hack that needs to be streamlined a bit
-try:
-    import cStringIO as csio
-except ImportError:
-    import io as csio
+import io as csio
 
 from . import CBTools, CBXML
 
@@ -1713,11 +1702,11 @@ def writeMinDistanceLP(
     if __DEBUG__:
         print(fC)
         print((fC == fC[0]))
-        print(numpy.alltrue((fC == fC[0])))
+        print(numpy.all((fC == fC[0])))
     if moma:
         assert len(fbas) == 2, '\nMOMA only defined for two inputs'
     else:
-        assert numpy.alltrue(
+        assert numpy.all(
             (fC == fC[0])
         ), '\nModels must have the same number of fluxes\n!'
 
@@ -1914,11 +1903,11 @@ def writeMinDistanceLP_absL1(
     if __DEBUG__:
         print(fC)
         print((fC == fC[0]))
-        print(numpy.alltrue((fC == fC[0])))
+        print(numpy.all((fC == fC[0])))
     if moma:
         assert len(fbas) == 2, '\nMOMA only defined for two inputs'
     else:
-        assert numpy.alltrue(
+        assert numpy.all(
             (fC == fC[0])
         ), '\nModels must have the same number of fluxes\n!'
 
@@ -2199,8 +2188,8 @@ def writeMinDistanceLPwithCost(fname, fbas, work_dir=None, ignoreDistance=[], co
     if __DEBUG__:
         print fC
         print (fC == fC[0])
-        print numpy.alltrue((fC == fC[0]))
-    assert numpy.alltrue((fC == fC[0])), '\nModels must have the same number of fluxes\n!'
+        print numpy.all((fC == fC[0]))
+    assert numpy.all((fC == fC[0])), '\nModels must have the same number of fluxes\n!'
 
     conL = []
     # model flux_bounds

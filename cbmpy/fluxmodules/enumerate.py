@@ -4,12 +4,9 @@ Created on Nov 11, 2014
 @author: arne
 '''
 
-from __future__ import division, print_function
-from __future__ import absolute_import
-
 from math import isnan
 
-from cbmpy.solver import CBSolver
+from cbmpy import CBSolver
 from .decomposition import Leaf
 from .sparserationals import Matrix
 from . import matroid

@@ -23,22 +23,12 @@ Last edit: $Author: bgoli $ ($Id: _multicorefva.py 710 2020-04-27 14:22:34Z bgol
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 import time
 import math
 import copy
 import multiprocessing
-
-try:
-    import pickle
-except ImportError:
-    import cPickle as pickle
+import pickle
 
 import cbmpy
 

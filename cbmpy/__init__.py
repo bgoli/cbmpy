@@ -22,13 +22,6 @@ Contact developers: https://github.com/SystemsBioinformatics/cbmpy/issues
 Last edit: $Author: bgoli $ ($Id: __init__.py 710 2020-04-27 14:22:34Z bgoli $)
 
 """
-#
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 
 # Setup some environment
@@ -38,11 +31,9 @@ from . import CBConfig
 
 __CBCONFIG__ = CBConfig.__CBCONFIG__
 __version__ = CBConfig.__CBCONFIG__['VERSION']
-# Force the use of the GLPK solver by defining this envar
-
-# Force the use of the CPLX solver by defining this envar
+# Force the use of the CPLEX or GLPK solver by defining one of these envars
 if 'CBMPY_USE_CPLX' in os.environ:
-    CBConfig.__CBCONFIG__['SOLVER_PREF'] = 'CPLX'
+    CBConfig.__CBCONFIG__['SOLVER_PREF'] = 'CPLEX'
 if 'CBMPY_USE_GLPK' in os.environ:
     CBConfig.__CBCONFIG__['SOLVER_PREF'] = 'GLPK'
 
@@ -59,8 +50,8 @@ try:
     analyzeModel = CBSolver.analyzeModel
     FluxVariabilityAnalysis = CBSolver.FluxVariabilityAnalysis
 
-    # temporary hack
-    if CBConfig.__CBCONFIG__['SOLVER_PREF'] == 'CPLX':
+    # MinimizeSumOfAbsFluxes is only implemented for CPLEX
+    if CBConfig.__CBCONFIG__['SOLVER_ACTIVE'] == 'CPLEX':
         MinimizeSumOfAbsFluxes = CBSolver.MinimizeSumOfAbsFluxes
         doFBAMinSum = CBSolver.MinimizeSumOfAbsFluxes
     else:
@@ -143,11 +134,10 @@ if not __SILENT_START__:
             CBConfig.__CBCONFIG__['VERSION']
         )
     )
-    print('*       https://systemsbioinformatics.github.io/cbmpy/                *')
-    print('* Copyright (C) Brett G. Olivier, 2014 - 2024                         *')
+    print('*       https://github.com/bgoli/cbmpy                                *')
+    print('* Copyright (C) Brett G. Olivier, 2014 - 2026                         *')
     print('* Systems Biology Lab, A-LIFE, AIMMS, Faculty of Science              *')
     print('* Vrije Universiteit Amsterdam, Amsterdam, The Netherlands            *')
-    #print('* CBMPy is developed as part of the BeBasic MetaToolKit Project       *')
     print('* This version of CBMPy distributed under the GNU GPL v 3.0 licence   *')
     #print('* See LICENCE.txt for details                                         *')
     print('***********************************************************************\n')

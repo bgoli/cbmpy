@@ -12,13 +12,25 @@ from cbmpy import CBRead
 from cbmpy import CBTools
 from cbmpy import CBModel
 
-from cbmpy.solver import CBSolver
+from cbmpy import CBSolver
 
 from .enumerate import EFMEnumerator
 from .sparserationals import Matrix
 from .decomposition import Decomposition, Vertex
 from . import matroid
 
+MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models')
+
+
+def needs_model(model_file):
+    """Skip a test class when its model file is missing from cbmpy/models (not in the repo)."""
+    return unittest.skipUnless(
+        os.path.exists(os.path.join(MODEL_DIR, model_file)),
+        'needs model file cbmpy/models/{}'.format(model_file),
+    )
+
+
+@needs_model('toy_model_maarleveld2014.l3.xml')
 class TestEnumerateToy(unittest.TestCase):
 
     def setUp(self):
@@ -55,7 +67,7 @@ class TestEnumerateToy(unittest.TestCase):
         enum = EFMEnumerator(self.cmod, self.decomp.root, None)
         F = enum.enumerateMinimal()
         print(F)
-        self.assertEquals(F, set(
+        self.assertEqual(F, set(
             [frozenset(['R01', 'R17', 'R05', 'R10', 'R11', 'R09', 'R18', 'R03_fwd', 'R13_fwd', 'R12', 'R16', 'R14_fwd', 'R04_fwd']),
              frozenset(['R01', 'R17', 'R05', 'R10', 'R11', 'R09', 'R18', 'R02_fwd', 'R12', 'R16', 'R14_fwd', 'R13_fwd']),
              frozenset(['R01', 'R17', 'R05', 'R07', 'R11', 'R08', 'R06', 'R18', 'R03_fwd', 'R13_fwd', 'R12', 'R16', 'R14_fwd', 'R04_fwd']),
@@ -74,6 +86,7 @@ class TestEnumerateToy(unittest.TestCase):
 
 
 @unittest.skip("takes quite long")
+@needs_model('ecoli_core_COBRA.xml')
 class TestEnumerateECore(unittest.TestCase):
 
     def setUp(self):
@@ -152,6 +165,7 @@ def evaluateReuse(F, node, parent):
 
 
 @unittest.skip("takes quite long")
+@needs_model('bigg_textbook.xml.l3fbc.xml')
 class TestEnumerateEcoliTextbookBigg(unittest.TestCase):
 
     def setUp(self):

@@ -29,29 +29,12 @@ Last edit: $Author: bgoli $ ($Id: CBModel.py 706 2020-03-23 21:31:49Z bgoli $)
 ## use with caution: gets rid of module xxx has no member errors (run once enabled)
 # pylint: disable=E1101
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
-import numpy, re, time, weakref, copy, json, ast, os
+import numpy, re, time, weakref, copy, json, ast, os, pickle
 from packaging import version as pkgver
-
-try:
-    from urllib2 import quote as urlquote
-    from urllib2 import unquote as urlunquote
-except ImportError:
-    from urllib.parse import quote as urlquote
-    from urllib.parse import unquote as urlunquote
+from urllib.parse import quote as urlquote, unquote as urlunquote
 
 global GENE_CNTR
 GENE_CNTR = 0
-
-try:
-    import cPickle as pickle
-except ImportError:
-    import pickle
 
 
 HAVE_SYMPY = False
@@ -1554,10 +1537,10 @@ class Model(Fbase):
                 ub = self.user_constraints[u]['rhs']
             elif self.user_constraints[u]['operator'] in ['G', 'GE']:
                 lb = self.user_constraints[u]['rhs']
-                ub = numpy.Inf
+                ub = numpy.inf
 
             elif self.user_constraints[u]['operator'] in ['L', 'LE']:
-                lb = numpy.NINF
+                lb = -numpy.inf
                 ub = self.user_constraints[u]['rhs']
 
             components = []
@@ -1591,13 +1574,13 @@ class Model(Fbase):
             if udc.getLowerBound() == udc.getUpperBound():
                 operator = "E"
                 lb = ub = rhs = udc.getLowerBound()
-            elif udc.getUpperBound() == numpy.Inf:
+            elif udc.getUpperBound() == numpy.inf:
                 operator = "G"
-                ub = numpy.Inf
+                ub = numpy.inf
                 lb = rhs = udc.getLowerBound()
-            elif udc.getLowerBound() == numpy.NINF:
+            elif udc.getLowerBound() == -numpy.inf:
                 operator = "L"
-                lb = numpy.NINF
+                lb = -numpy.inf
                 ub = rhs = udc.getUpperBound()
             else:
                 print('copyUserDefinedConstraintsToUserConstraints does not know what to do with')
@@ -5237,8 +5220,8 @@ class Reaction(Fbase):
     # by adding fluxbound objects directly to the reactions this should simplify the
     # data structure but will mean a major rewrite of existing code and potentially breaking
     # backwards compatability
-    upper_bound = numpy.Inf
-    lower_bound = -numpy.Inf
+    upper_bound = numpy.inf
+    lower_bound = -numpy.inf
     """
 
     def __init__(self, pid, name=None, reversible=True):
@@ -5335,7 +5318,7 @@ class Reaction(Fbase):
         try:
             span = abs(self.fva_max - self.fva_min)
         except Exception:
-            span = numpy.NaN
+            span = numpy.nan
         out = [self.value, self.fva_min, self.fva_max, span]
         if roundnum != None:
             for f_ in range(len(out)):

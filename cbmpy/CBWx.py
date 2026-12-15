@@ -23,19 +23,9 @@ Last edit: $Author: bgoli $ ($Id: CBWx.py 710 2020-04-27 14:22:34Z bgoli $)
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os, time, random, math, re, webbrowser, locale, sys
+import io as csio
 
-# this is a hack that needs to be streamlined a bit
-try:
-    import cStringIO as csio
-except ImportError:
-    import io as csio
 HAVE_WX = False
 try:
     import wx
@@ -55,11 +45,8 @@ except ImportError as ex:
     print('\nWX GUI tools not available.')
     print(ex)
 
-HAVE_URLLIB2 = True
-try:
-    import urllib2
-except:
-    HAVE_URLLIB2 = False
+# urllib2 does not exist in Python 3, so the SemanticSBML query is disabled
+HAVE_URLLIB2 = False
 
 if HAVE_WX:
 
@@ -1848,7 +1835,7 @@ if HAVE_WX:
                 dd = self.dropdownlistbox
                 choices = [
                     dd.GetItem(x, self._colSearch).GetText()
-                    for x in xrange(dd.GetItemCount())
+                    for x in range(dd.GetItemCount())
                 ]
             else:
                 choices = self._choices
@@ -1952,11 +1939,7 @@ if HAVE_WX:
                 flags |= wx.LC_NO_HEADER
             self.dropdownlistbox.SetWindowStyleFlag(flags)
 
-            # prevent errors on "old" systems
-            if sys.version.startswith("2.3"):
-                self._multiChoices.sort(lambda x, y: cmp(x[0].lower(), y[0].lower()))
-            else:
-                self._multiChoices.sort(key=lambda x: locale.strxfrm(x[0]).lower())
+            self._multiChoices.sort(key=lambda x: locale.strxfrm(x[0]).lower())
 
             self._updateDataList(self._multiChoices)
 
@@ -1978,7 +1961,7 @@ if HAVE_WX:
                 for numCol, colVal in enumerate(valRow):
                     if numCol == 0:
                         index = self.dropdownlistbox.InsertImageStringItem(
-                            sys.maxint, colVal, -1
+                            sys.maxsize, colVal, -1
                         )
                     self.dropdownlistbox.SetStringItem(index, numCol, colVal)
                     self.dropdownlistbox.SetItemData(index, numRow)
@@ -2002,11 +1985,7 @@ if HAVE_WX:
             if not isinstance(choices, list):
                 self._choices = [x for x in choices]
 
-            # prevent errors on "old" systems
-            if sys.version.startswith("2.3"):
-                self._choices.sort(lambda x, y: cmp(x.lower(), y.lower()))
-            else:
-                self._choices.sort(key=lambda x: locale.strxfrm(x).lower())
+            self._choices.sort(key=lambda x: locale.strxfrm(x).lower())
 
             self._updateDataList(self._choices)
 
@@ -2014,7 +1993,7 @@ if HAVE_WX:
 
             for num, colVal in enumerate(self._choices):
                 index = self.dropdownlistbox.InsertImageStringItem(
-                    sys.maxint, colVal, -1
+                    sys.maxsize, colVal, -1
                 )
 
                 self.dropdownlistbox.SetStringItem(index, 0, colVal)
@@ -2059,7 +2038,7 @@ if HAVE_WX:
                     dd = self.dropdownlistbox
                     values = [
                         dd.GetItem(sel, x).GetText()
-                        for x in xrange(dd.GetColumnCount())
+                        for x in range(dd.GetColumnCount())
                     ]
                     self._selectCallback(values)
 

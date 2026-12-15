@@ -23,12 +23,6 @@ Last edit: $Author: bgoli $ ($Id: CBPlot.py 710 2020-04-27 14:22:34Z bgoli $)
 
 """
 
-# preparing for Python 3 port
-from __future__ import division, print_function
-from __future__ import absolute_import
-
-# from __future__ import unicode_literals
-
 import os
 import time
 import gc
@@ -94,7 +88,6 @@ def plotFluxVariability(
 
     Ymagic = []
     FIG = matplotlib.pyplot.figure(num=5, figsize=(16, 9))
-    pyplot.hold(True)
     for r in range(fva_data.shape[0]):
         HASMIN = False
         HASMAX = False
@@ -106,11 +99,11 @@ def plotFluxVariability(
             fv_min = round(fva_data[r, 2], roundec)
             fv_fba = round(fva_data[r, 0], roundec)
             fv_max = round(fva_data[r, 3], roundec)
-        if fv_fba != numpy.NaN:
-            if fv_min != numpy.NaN:
+        if not numpy.isnan(fv_fba):
+            if not numpy.isnan(fv_min):
                 if fv_min < fv_fba:
                     HASMIN = True
-            if fv_max != numpy.NaN:
+            if not numpy.isnan(fv_max):
                 if fv_max > fv_fba:
                     HASMAX = True
         b_height = 0.0
@@ -143,12 +136,12 @@ def plotFluxVariability(
             # print 'Bar = (%s,%s)' % (bottom, bottom+b_height)
             g_bars.append(
                 matplotlib.pyplot.bar(
-                    left=l_cntr,
+                    x=l_cntr,
                     height=b_height,
                     width=c_width,
                     bottom=bottom,
+                    align='edge',
                     log=PLOTLOG,
-                    hold=True,
                 )
             )
             if fluxval:
@@ -181,12 +174,12 @@ def plotFluxVariability(
             # print 'Bar = (%s,%s)' % (bottom, bottom+b_height)
             g_bars.append(
                 matplotlib.pyplot.bar(
-                    left=l_cntr,
+                    x=l_cntr,
                     height=b_height,
                     width=c_width,
                     bottom=bottom,
+                    align='edge',
                     log=PLOTLOG,
-                    hold=True,
                     color='y',
                     lw=0.5,
                 )
@@ -235,6 +228,5 @@ def plotFluxVariability(
     if work_dir != None:
         fname = os.path.join(work_dir, fname)
     matplotlib.pyplot.savefig(fname + '.%s' % type)
-    pyplot.hold(False)
     if autoclose:
         matplotlib.pyplot.close('all')
