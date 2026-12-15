@@ -52,7 +52,7 @@ except ImportError:
 
 HAVE_SCIPY = False
 try:
-    from scipy.sparse import csr
+    from scipy.sparse import csr_matrix
 
     HAVE_SCIPY = True
 except ImportError:
@@ -292,7 +292,7 @@ def cplx_constructLPfromFBA(fba, fname=None):
             CMrhs = fba.CM.RHS
 
     GOSCI = False
-    if HAVE_SCIPY and fba.N.__array_type__ == csr.csr_matrix:
+    if HAVE_SCIPY and fba.N.__array_type__ == csr_matrix:
         GOSCI = True
 
     for n in range(Nmat.shape[0]):

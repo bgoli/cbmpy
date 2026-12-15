@@ -18,6 +18,19 @@ def test_fba_ecoli_matches_reference(backend, ecoli_model, reference):
     assert backend.fba(ecoli_model) == pytest.approx(expected, abs=1e-6)
 
 
+def test_fba_core_sparse_matrix_with_cplex(cplex, reference):
+    import cbmpy
+    from cbmpy import CBCPLEX
+
+    # the CPLEX loader takes its sparse path only when the SciPy import succeeded
+    assert CBCPLEX.HAVE_SCIPY
+    model = cbmpy.readSBML3FBC(
+        'cbmpy_test_core', xoptions={'validate': False, 'nmatrix_type': 'scipy_csr'}
+    )
+    expected = reference['cbmpy_test_core']['fba'][cplex.name]
+    assert cplex.fba(model) == pytest.approx(expected, abs=1e-6)
+
+
 def test_fba_stores_solution_on_model(backend, core_model):
     optimum = backend.fba(core_model)
 

@@ -58,7 +58,7 @@ except ImportError:
 
 HAVE_SCIPY = False
 try:
-    from scipy.sparse import csr
+    from scipy.sparse import csr_matrix
 
     HAVE_SCIPY = True
 except ImportError:
