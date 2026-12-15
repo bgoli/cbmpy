@@ -39,9 +39,57 @@ needs CBMPy supports user interaction via:
 
 For more information on the development and use of CBMPy (https://systemsbioinformatics.github.io/cbmpy/)
 
-CBMPy has been tested on Windows 7 and 8.1, 10, 11, Mac OSX and Ubuntu Linux 12.04, 14.04, 16.04, 20.04, 22.04
-CBMPy is currently developed on Python 3.10 and Python 3.8 or newer is highly recommended
+## Compatibility
+CBMPy is Python 3 only. It is developed on Python 3.12 and tested on Python 3.10, 3.11 and 3.12;
+older Python versions are no longer supported.
 
-## install instruction
+| Component | Supported / tested | Notes |
+|---|---|---|
+| Python | 3.10, 3.11, 3.12 | Python 2 support has been removed |
+| NumPy | 2.x (tested with 2.5) | NumPy 1.x should still work |
+| SciPy | tested with 1.18 | |
+| python-libsbml | 5.18 or newer (tested with 5.22) | required for SBML import/export |
+| CPLEX (`cplex`) | tested with 22.2 | default and recommended solver; needed for `doFBAMinSum` |
+| GLPK (`swiglpk`) | see note | **known issue:** with swiglpk 5.0 / GLPK 5.0 the GLPK backend aborts the Python process when solving; use CPLEX until this is fixed |
+| xlrd, xlwt, XlsxWriter | optional | Excel import/export |
+| matplotlib | optional | plotting |
+
+CBMPy selects CPLEX when it is installed and falls back to GLPK. To force a solver for one run, set the
+environment variable `CBMPY_USE_CPLX=1` or `CBMPY_USE_GLPK=1` before importing cbmpy.
+The free community edition of CPLEX (`pip install cplex`) is limited to 1000 variables and constraints,
+which is enough for small models but not for genome-scale ones.
+
+CBMPy has been used on Windows (7 to 11), macOS and Ubuntu Linux; the current release is tested on
+Windows 11 and, in continuous integration, on Ubuntu.
+
+## Installation
 Use the install instructions in the *cbmpy-dev-install.md* file included in this folder.
+
+A quick check that the installation works, using the E. coli model built into CBMPy:
+
+```bash
+python -c "import cbmpy; m = cbmpy.readSBML3FBC('cbmpy_test_ecoli'); print(cbmpy.doFBA(m))"   # about 0.92195
+```
+
+## Running the tests
+The test suite uses [pytest](https://pytest.org) and only the models built into CBMPy, so it needs no
+external files. From the root of this repository:
+
+```bash
+pip install pytest                  # or: pip install .[test]
+pytest                              # all tests except the GLPK ones
+pytest -m "not slow"                # skip the tests on the large E. coli model
+pytest -m "not slow and not cplex"  # when CPLEX is not installed
+pytest tests/test_fba.py            # one test module
+pytest -m glpk                      # GLPK backend tests (currently abort with swiglpk 5.0)
+```
+
+The tests import CBMPy from the checkout, not from an installed copy. Solver tests are skipped
+automatically for solvers that are not installed. A few tests are marked as expected failures
+(`xfail`): they cover known bugs and will start passing when those bugs are fixed.
+Reference results for the solver tests are stored in `tests/data/reference.json` and are generated
+with `python tests/make_reference.py`.
+
+Continuous integration runs `pytest -m "not glpk and not slow"` on Python 3.10, 3.11 and 3.12 with
+the community edition of CPLEX for every pull request to `main` and `develop`.
 
